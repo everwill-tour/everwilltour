@@ -1,6 +1,6 @@
 {
-  "name": "EVERWILL TOUR — Luxury Sri Lanka Travel",
-  "description": "Private luxury tours, bespoke itineraries, and chauffeur-driven travel across Sri Lanka with Everwill Tour.",
+  "name": "Everwill Tour",
+  "description": "Everwill Tour — Luxury private chauffeur-guided Sri Lanka travel, curated tour packages, and bespoke itineraries.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
