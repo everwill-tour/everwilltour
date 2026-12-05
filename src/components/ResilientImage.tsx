@@ -4,16 +4,16 @@ interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
-  fallbackTitle?: string;
-  darkSurface?: boolean;
+  fallbackLabel?: string;
+  fallbackIcon?: string;
 }
 
 export function ResilientImage({
   src,
   alt,
   className = 'w-full h-full object-cover',
-  fallbackTitle,
-  darkSurface = false,
+  fallbackLabel,
+  fallbackIcon = 'landscape',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -22,23 +22,16 @@ export function ResilientImage({
       <div
         role="img"
         aria-label={alt}
-        className={`w-full h-full flex flex-col items-center justify-center p-6 text-center ${
-          darkSurface
-            ? 'bg-gradient-to-br from-navy-surface via-navy to-navy-elevated text-on-navy'
-            : 'bg-gradient-to-br from-light-surface-container via-light-surface-container-low to-light-surface-container-high text-light-on-surface'
-        }`}
+        className="w-full h-full bg-gradient-to-br from-navy via-navy-elevated to-navy-surface flex flex-col items-center justify-center p-md text-center text-gold-light select-none"
       >
-        <span
-          className={`material-symbols-outlined text-headline-lg mb-2 ${
-            darkSurface ? 'text-gold-bright' : 'text-gold-dark'
-          }`}
-          aria-hidden="true"
-        >
-          landscape
+        <span className="material-symbols-outlined text-3xl mb-xs opacity-80" aria-hidden="true">
+          {fallbackIcon}
         </span>
-        <span className="font-headline text-title-md text-balance">
-          {fallbackTitle || alt}
-        </span>
+        {fallbackLabel && (
+          <span className="font-label text-label-sm uppercase text-white/80 tracking-wider">
+            {fallbackLabel}
+          </span>
+        )}
       </div>
     );
   }
@@ -48,6 +41,7 @@ export function ResilientImage({
       src={src}
       alt={alt}
       referrerPolicy="no-referrer"
+      loading="lazy"
       onError={() => setHasError(true)}
       className={className}
     />

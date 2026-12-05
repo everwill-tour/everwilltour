@@ -1,539 +1,452 @@
 export interface TourPackage {
   id: string;
-  kicker: string;
+  tag: string;
   title: string;
-  description: string;
+  duration: string;
+  summary: string;
   image: string;
   imageAlt: string;
-  imagePosition?: string;
+  highlights: string[];
+  route: string[];
+  idealFor: string;
+  includedVehicle: string;
 }
 
 export interface Destination {
   id: string;
+  region: string;
   name: string;
-  description: string;
+  summary: string;
   image: string;
   imageAlt: string;
 }
 
-export interface FleetVehicle {
+export interface VehicleOption {
   id: string;
-  value: 'Large SUV' | 'KDH Van' | 'Toyota Prius';
-  kicker: string;
-  title: string;
-  ctaLabel: string;
+  tag: string;
+  name: string;
+  description: string;
+  capacityLabel: string;
   image: string;
   imageAlt: string;
-  features: string[];
+}
+
+export interface WhyChoosePillar {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface CustomInterest {
+  label: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface GalleryItem {
   id: string;
-  category:
-    | 'beaches'
-    | 'wildlife'
-    | 'mountains'
-    | 'waterfalls'
-    | 'culture'
-    | 'roads'
-    | 'travel-gallery';
   caption: string;
+  location: string;
   image: string;
   imageAlt: string;
-  imagePosition?: string;
 }
 
 export interface GuestReview {
   id: string;
-  name: string;
-  country: string;
-  tour: string;
   rating: number;
-  text: string;
-  verified?: boolean;
+  comment: string;
+  name: string;
+  origin: string;
+  tour: string;
 }
 
-export const EVERWILL_IMAGES = {
-  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrB2PuiCoYWknNDX3wsNvTNChuWflxoCN-dBrjlz2MWq6l1_IEZpN_7rsxW3JxXvcHVPnpWoOe1kqT6BMzFple07tsLnTZPJCXkNcbpauaYlZN28IF3BeLNyjzxrxi1EsN2kwZtHlRVP0TJVqSVj0Z_v5B_3kKZZ69iR7ThrkHNKikyl0LB60IuCv_lUbphlr9WcCW1ZNcjp8neKsD1sZOqMuo13PnVVJ41dTQdEl7P1TrED5bFA',
-  hero: 'https://lh3.googleusercontent.com/aida/ALJJyrAZcx43Wq9PzAdPbGrcEB3rv7tBi8x6Yh6B1nnFQQuul1ODHJgVTEjAkOKdxlbLoPzI8ruXoP1dyddiB0F9y9DRz91fdjJYwycm1QNNMppKCyK0wL5c2e4f9wNgAEcQCS2CGzBgt9j1Cdfk1vr7cJZ-ffgCrLMsEbobGfd_iCNdOh4zJvzTFuEpw-b6LUk9MgHf4MAGUpxDIWyzlmLsmQzKui9UK8AnJBV0UM_AIOj9OYN1uoMywERYaA',
-  about: 'https://lh3.googleusercontent.com/aida/ALJJyrCW_syXMU5XktkwLKHrrpQWZPedccRSSXIhJo5pw5jT0O6L17frbcipX5zHE-5-2lgs9-HYgKYD8a-e_8xr9hMOnxf7Ug5gqNemRbig8xS4NxmfBqHOy4OMXWNHAjeCrNGSlFaNhwu6wvBZudqP7Gpkpn-JEJ_-yL93grNFdKbRjjARX2xuDCj0Jm8334QtUvgCt_-J16ehdqStcin4YfLcGEvCU-GHEa0_7o8aTQMZYkPdLJtDo74NKL0',
+export const IMAGES = {
+  logo: 'https://lh3.googleusercontent.com/aida/ALJJyrDb2OCbtvQTlIjbQH0WpRTwPSEOkHHCgXBCdJ3g9_v9zGbzLLtf7buxB3wMJsp1E46TQd1bZhjfa88UVqFMkQ9PDbexIL1RZGemH5OFMjAZlb2K4x3Mj4FqF0biIbXVG2h1-Bwp44ud8nP9PGumuusW6nRqgjlZFiHZ_jdtM9cICeFnJWAH08ChJ21Xjy5A9Qhp-qqtKqj0_aVNlQKarmi2fVMkqP1CcsH7qdii1qrC-TOzguLwu3Ffct6S',
+  heroSigiriya: 'https://lh3.googleusercontent.com/aida/ALJJyrBnH-orFpLX_2ndkIdn9ng9EOr6EulAPQL-Yk3zRNFp9hwKkSvD-QRo3q3_Y1NsRbXmDb0wuBbEyirT0W-bTm0hnNVwMkoWPg_9siQ75W-IFuuvn4sIOpfayuEQWdNcxDJmKvNU9Ej2hKWLP-nufRp05jsuyBKGFUZCqAPQUrYlj514NQHPhDT81QWVaEB3bdTwm4zE4Reidl8ghSxxW6p6jtnJC-vpmoWxUTMtUAZOmG1vvW3ETwRn',
+  heroSigiriyaMini: 'https://lh3.googleusercontent.com/aida/ALJJyrCXr2NPv_5K7PGUNzgNd8vRQhtUk2K_53iFJqUnmpnUuUOoBaaaBDX2yWnrmpQkqwr-mcvgC6fKbXwGI25RvYRPZo0e_loQp_uXfCUKywH_5ZgXU2Zpf86N20Y-paQu60yH6-VlWYIWvKM3pICkW_-k79w6QObobmmfgHleUY5695L_7VL_zLrkO7Euw7-EuQ440D6mo57zj51OUUH3Nfuh1aA0uoXpS5Qc6-C8sdY8UxZ_W60xpZ21bjkQ93w',
+  aboutStiltFishing: 'https://lh3.googleusercontent.com/aida/ALJJyrBgWKFjRVBv21_LuhQs2nB91M41fjWdyYk8KqleJnAZKeP4bz7WHjM0hntFtzO5SZTJ_D434ebr6xwAAxsn2afhnObTsOj0u4G0ggKPpKA76WCa3zk2S335CqxJ6x3P5-abVkLZTBUzPme0tiByE-xIF8tWtG6c7idIn-sRNZSuxwyK9a-3d6q5_66AdPT38pxs7LCLYoGaFRzKq0LHE9LclEyEr55VwBinx8xDb8Y20kdxqBwZh00ErfQzPoHO',
+  pkgHoneymoon: 'https://lh3.googleusercontent.com/aida/ALJJyrBOkr7mUlajiu9de9MQTbUdiKPe_h9sq6uD6OAtKQynGv8r-aXqMVvP7JUG79ZDPdkSwKVo7mdKaJvl-GIujMuy4rJbn0orJ-M9B7kTSC_RRY_zxZ5YZ6L7MHrMhT9XqF8-hnVBpIfaJ0GRT3s8pX5LudVnsilovpgEz4fq5V3pI3Tc84DkYhHTPhV9zkOZz1gI1jYaiDgODYDq5fcYQ6C_ZsC8PvEFAZjGwL3BrntCuX_y3aS8qJP1',
+  pkgCultural: 'https://lh3.googleusercontent.com/aida/ALJJyrAtEcLKDmWA0uabC6-yX0e1KKeij-be8RICAGn7w_e5vuIY0Q8TbKDIK84ZMqag9IJSEshGCUXCJEtkxTSeihf4JX8ZTXgz4a-qi7Bu2dtSwZGmgdKocKG7rMtAkR0t19k2Iu6rDjP38VMh6iCYpvhDinntya7BkSgJ3f_XD9C7akzw824Sq1kraI8wzXczGmf1AUGdUxpmW6-rB07L4tpC2WHG4tO2rE67RJ7fg18kI8fab8zVFA',
+  pkgWildlife: 'https://lh3.googleusercontent.com/aida/ALJJyrD_zcRB5CTA1qlFhHS9MethTes3fI13V_QRj41Wxudvc3ruOvquSS_0nd4xSO6-qm20pt9mg_cRZ78s-syds7zuxW8zIHdMkAXIbCLl5iztd1oQReDySDbwWEVd4alNu2_rzoF4KzBTDh2H7xYdqzcKOD93rnQUmxQN5cam82SOw_P8AwkQq6u13xgaVm2XSw1OdPVYnP6k5JObyOwDLG_Tb4dtr5aAobsllk83FnnGqcUWz_QIbQ',
+  pkgHillCountry: 'https://lh3.googleusercontent.com/aida/ALJJyrCScnBr6krESHH1yef6kPuFm0RtJ_HHWCUUueD_Qz1BCA_FPPlwapf-KpKPsgI_UEUaU2eID6AsVC9HXVp80fYA6O8d1hr1pQuLs80AsmFFPyaOvcRkSXM2SwYZ9J8rMezryW6NhsYtA2j4Zxvk-WZmqI_zTr8ipBLmFeG4HWudrnTt03VIqY-GJH6WJHTzezxwbVSvlS0j5ll-rYNkiemFb4Xp5SS09sYPLS8RW4auStGM8RxBsIUTRjsC',
+  pkgBeach: 'https://lh3.googleusercontent.com/aida/ALJJyrDF7NjHeZQDa4dM6oJN1x-OM7kHp9lMfqxlyz51RCglYmmL-2YCpwdcPDgyAqeTdT1Hj5OnTuGRytAgBBcyJj8EhZoP3eJSy35wM719X6Khsh16zxbzX1Q1hry1gvRAO2ZlHwOrIHh-lpQt5JhrqHG5g6JM8d4Rw1rsfYyl4MeTL1xa0nms4YjGEbfqLJElNaPjnEOAF3HOON6nLhUJNyRDRslkkHgoRvCN7mHLxvV_tcpLZQ',
+  pkgFamily: 'https://lh3.googleusercontent.com/aida/ALJJyrAoq9O-7uNj-jO0W-DWO5hcPkb4JaEm2EMxOdsZcC_l4gmYOXcbpW07ziKa9UydBqabwE2MQOA9XIjwrulA8Sb6U7IugFuwW0BkYaHekR-BcqnLwf_b0rQ7O4OywE3rIK1l6VUbnXEf-_3jqzbU3HYbsnRa_0cr0Oud3aW2mQcjjQh3oCAOEhuMLuTORyE79aGC_AaTm3wBa8t2Yx0VyDrEEJFBc7lf1o_nwPe3K0qTwFesxVU',
+  destNuwaraEliya: 'https://lh3.googleusercontent.com/aida/ALJJyrBISejOyWPRgIpnDSbuUE51GSsUkpHyxF0dC99WrEa6UIhZdmFlVgFgnKvJPbS2coqkXeua-fHNCrExte4XzPdbVAOBAjRJs_g0-QyZ04dP3XktO7OMAwjCuhsp84zqEgLMxus68AE78mjwn6eFmIrj88YBZqLCXgKyRPBosK7BXsX9VDxyBjRGBT3hG7UzZLM7AWoljGeBtxB1u7BmgEMO9aBzp-9dg-lxUGhan9SLRhX1BAHO9A1kR4jo9A',
+  destGalle: 'https://lh3.googleusercontent.com/aida/ALJJyrAYsKYEuaJs1jr6Hi_0c1bvJbSU0b6LYUIn6mOxI3nBflrt9yZIeNx03zI9S8u_tyI4wfiCMPGIWibTIlXawAXMBIxUMY-DlKOobUvWmPBEX1oLtXt_p6DmpM0YN1x0AuRd8fk3CY0RV2kFFu9-m1MtbyVX8Pl7ZqrS8dwhi6c5eMxoKuIOsJd5RQz2FHbApCIMf37bmVS5-2QIbysPREXDnKiyYwOix1EZQh07esZHh5zmYc0',
+  destDambulla: 'https://lh3.googleusercontent.com/aida/ALJJyrDVUTcsrACspCXrS86gIQO65g2YnOZAOXAwNy9rOjlkg6ATqcyTi8a7AhjH5YoFJgpICZdu6DZuAAAjuHFOX0I00fniYUIRdKxCKIyepgcKNTQwV6qfND2TpBuEUz7I9HY4nS-b8v7n9Ps8uetZcW8YIAbq5YdtlhlPVP8nMwIM5GB_5j2hv69i1qOEJ18xOK09SciZBrXeNscfwsNWGn99EjZc-_GCJlKE2rzF8jITV8zl80H4crk',
+  heroSuvDriver: 'https://lh3.googleusercontent.com/aida/ALJJyrA36lqcSqGMgbmBIa4AiDzDnAJs--0d5fxp9xdZCjt9Qm4gv_hZBeAsViiJ61cBaxKlwep92i6r5w4jCW9TCcKiGC6BBEaXm2fB-4PtQKxlqfFPee0jKfrjv7UG7JWl19VmtpuFkSEPpSswcxPaVoWUS5kRs1MxIxzJx0GSwFlNdC8OfC50YXcLIRicqOfVahQXWhGKbnPo2e2Yb03iN9PBR6qer3cj2dxWe7Wzgk44fAdcLMKL0pPmiuU',
+  vehicleSuv: 'https://lh3.googleusercontent.com/aida/ALJJyrCB2yzJ5F5U3fArHWiGUbFH9BMQt0dRgta7UH5c_8OfTrY8WuFqrxV_IeCV699aIC4Ewgs9sVq3QSW8LUoE59FPHgwK9aFQZr6YP65CDTTxJSyJ5xVZkoNuvt0WuE_lzD6WKucALAaTlDdDqOezxn3UEqmgSAeaQdok9GhLvjjVM9a0BU0QTh6vhnd0OjcW9nm2dckusy1ebwFSVrBrPFDwJBOvLapGT10SBrROPZG3n_PEQmguSFOxZfw',
+  vehiclePrius: 'https://lh3.googleusercontent.com/aida/ALJJyrDYm2thw2HE1EFYxB5r0DiwmVW9XOBRii-P_fcBaQ8gAVqJVCVJdHGG8m1-KmeF7U2hsFNgYyFOL-OIR-A3eBz18aigPuhzpl9_7V_FZprcRI1Fl1SN7Xxe9L3LpuV3a3rLNio-okDb7ZbTC_WpQJZaIXdavvzRQcWWBXNpCwR52HZqUfXoV14MYL0HZ5Eg9KyC_wERzBzOCfJ9TqcEAW4dAduY-RmXwdw8W3gcvE3AtxGdI02S5hCN',
+  vehicleKdh: 'https://lh3.googleusercontent.com/aida/ALJJyrC968IdyVSj-Td3nr9E_ucCljg-rTwzHeB5RFZ7nRiNxTnPN6PetFyiSeUuAger5ferrP_NXhiUynHo-eoCWz-4b_Hx_Hq1dk8SNVMD2L7b7eeVD3NAYlh-eRiMqkzAiA-Ugm7ncHPOrB79NIZBRMkpXQ2weiHMeTBFFv6GceXKwrDnLZYbhc78ecXDG2I49cFwSrRJvNIE9Mgu9xGydhFCzCgl32cui7ItWc5fTi3itFXxhogYM5wjNw4',
+  galleryScenicRoad: 'https://lh3.googleusercontent.com/aida/ALJJyrASTuwN6pwU65uYN8u6Lek4bMsJ0Nol50gYAjEElKVIdWItJFbMvQVRs4y_sNUh1458ziGs8UWWP_KB-TDIC2Ochi184p-vGSWh2pDrR24bBgJLka6lH7gbtJCkdJ55JB9eS1Huxm5SnB-ncnHFjm7NnwJRct2YbICo3XSiNa3EyQ73vTE4FpyUtJ-B1fFYAfyS0rJWVhoM35W3arEWqBU6Q1DqmRBcXZ7mfkqqL_lYiROgMYmSCEHSgU5P-BhS',
+  galleryTeaHills: 'https://lh3.googleusercontent.com/aida/ALJJyrCWpp378-vUOQYlDZInzPI0w9YY2k7AkdwFM5dENQ2qbPPqPag0U4AssSVnE-EQmOLe1fXqgVwr4YL0h13UeFY7NKOQy74hAFLUMBB-r7AsmL_CHHsmJ3eIR99ntWa3kB6G5GpvCzRdNr8GWlCTh695i9t4CS_jVRiwP-3QHnxvjLWcY3NwQotaKgrZp-ZewzGyvNvfLvmvZj6qUruePZ_OsyMHlkmrZzTbDUuIFv1fSCU1QvEVEwKJ0vA',
 };
-
-export const ABOUT_HIGHLIGHTS = [
-  {
-    icon: 'volunteer_activism',
-    title: 'Friendly Service',
-    description: 'Warm Sri Lankan hospitality from arrival to farewell.',
-    fullWidth: false,
-  },
-  {
-    icon: 'badge',
-    title: 'Experienced Local Drivers',
-    description: 'English-speaking chauffeurs with deep route knowledge.',
-    fullWidth: false,
-  },
-  {
-    icon: 'directions_car',
-    title: 'Comfortable Private Vehicles',
-    description: 'Modern, air-conditioned SUVs, KDH vans, and sedans.',
-    fullWidth: false,
-  },
-  {
-    icon: 'route',
-    title: 'Customized Itineraries',
-    description: 'Tailored day-by-day plans built around your interests.',
-    fullWidth: false,
-  },
-  {
-    icon: 'auto_awesome',
-    title: 'Beautiful Sri Lankan Experiences',
-    description:
-      'Curated cultural ceremonies, tea tastings, wildlife safaris, and coastal sunsets.',
-    fullWidth: true,
-  },
-];
 
 export const TOUR_PACKAGES: TourPackage[] = [
   {
     id: 'honeymoon',
-    kicker: 'Romance & Boutique Stays',
+    tag: 'Romantic Escape • 8 Days',
     title: 'Honeymoon in Paradise',
-    description:
-      'Intimate highland retreats, candlelit beach dinners, scenic train rides, and private villa escapes crafted for couples.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD_n-vis2jwHg8Ag0YSFUjjhgq3XsoBP-t54XMzcamAP4tpUvJceSUhZHg1PfdfAVood4_TnICt6AInyEVvNkJ3jpviSm19FXEjYduqGeXWJNzPZmD-6CLdA4u3K_4v0w6HL0KWQowglxr6W683Mma7dbXn2BGlQmppNUcpFBaea2CRk-d-Lvyayfbabq8LogeSuq2r0iORI3o3qX9SZbXBYur1gbbFwpsKpLcaFv6O43K7ctkQ',
-    imageAlt: 'Honeymoon in Paradise luxury infinity pool in Sri Lanka',
+    duration: '8 Days / 7 Nights',
+    summary:
+      'Candlelit coastal villas, misty highland retreats, and private scenic drives crafted for unforgettable newlywed moments.',
+    image: IMAGES.pkgHoneymoon,
+    imageAlt: 'Romantic clifftop resort overlooking the Indian Ocean in southern Sri Lanka',
+    route: ['Negombo', 'Kandy', 'Nuwara Eliya', 'Ella', 'Bentota / Galle'],
+    highlights: [
+      'Private sunset dinner by the Indian Ocean',
+      'First-class scenic train ride through emerald tea country',
+      'Couples Ayurveda spa ritual in the misty highlands',
+      'Boutique clifftop and heritage villa stays',
+    ],
+    idealFor: 'Couples & Newlyweds',
+    includedVehicle: 'Luxury SUV or Toyota Prius Hybrid with private chauffeur',
   },
   {
     id: 'cultural',
-    kicker: 'UNESCO Heritage & History',
+    tag: 'Ancient Kingdoms • 7 Days',
     title: 'Cultural Heritage Tour',
-    description:
-      "Journey through the Cultural Triangle—Sigiriya, Dambulla, Polonnaruwa, and Kandy's Sacred Temple of the Tooth.",
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCgI0LAdnstJcsvUGXjIOAfT3p_EidM_1rolId4pF8PglvJA39Up2MnZiPdnFnQUSnwwWdRSP5g0fj2qjY3zg9xVGPhWYqN71ROtmPnDUD7E9GrC7it6nCHA2cLtgz75N0j8rYZXiREtkfxiMzwlhalUMp1OwCGaIv_0G8sjC7dvCryBLkwvyRbYm0MSDee5lawp6SegXpkS9wmQCrCejVTtV01371U18xvAj_-nr7_QkwjEJTHxeDsiw',
-    imageAlt:
-      'Cultural Heritage Tour at the Temple of the Sacred Tooth Relic in Kandy, Sri Lanka',
-    imagePosition: 'object-center',
+    duration: '7 Days / 6 Nights',
+    summary:
+      "Journey through Sigiriya, Dambulla Cave Temple, and Kandy's sacred shrines with deep historical storytelling along the way.",
+    image: IMAGES.pkgCultural,
+    imageAlt: 'Temple of the Sacred Tooth Relic in Kandy illuminated at dusk',
+    route: ['Negombo', 'Anuradhapura', 'Sigiriya', 'Dambulla', 'Kandy'],
+    highlights: [
+      'Sunrise ascent of UNESCO Sigiriya Lion Rock fortress',
+      'Guided exploration of Dambulla Cave Temple murals',
+      'Evening ceremony at the Temple of the Sacred Tooth Relic',
+      'Polonnaruwa ancient royal citadel cycling or drive',
+    ],
+    idealFor: 'History & Architecture Enthusiasts',
+    includedVehicle: 'Executive SUV or Toyota KDH with licensed heritage guide',
   },
   {
     id: 'wildlife',
-    kicker: 'Safaris & National Parks',
-    title: 'Wildlife & Safari Adventure',
-    description:
-      'Private 4x4 game drives in Yala and Udawalawe to spot leopards, wild elephants, sloth bears, and exotic birdlife.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC6PRaOKjndWXt3oA408rASP6iOIw_beF6H5pve63HNsG6H1Ngwv45ZeMCPBiB7BqC29W1NBUkPbnSpmBEa2QHkTG8ybTm1-kmOqVKgWb5nNJ_itH84ldMW-2z-bhtLidrBLXjzXICUKBbSKBjqNU-V9acklN0xLmmPsq17BGUgssaiK0CtgNrfH6Mv1F_xWhrGNGiVa5agLAesJf3EOKvAfzDDCIG_LzgnGjVakAltfSbJGnVxPYPa-A',
-    imageAlt:
-      'Wildlife and Safari Adventure featuring a herd of Sri Lankan elephants in a river',
-    imagePosition: 'object-bottom',
+    tag: 'Wild Expeditions • 6 Days',
+    title: 'Wildlife Safari Adventure',
+    duration: '6 Days / 5 Nights',
+    summary:
+      'Track leopards in Yala, witness wild elephants in Udawalawe, and stay in serene safari lodges with private transfers.',
+    image: IMAGES.pkgWildlife,
+    imageAlt: 'Sri Lankan leopard resting on a tree branch in Yala National Park',
+    route: ['Colombo', 'Minneriya', 'Udawalawe', 'Yala', 'South Coast'],
+    highlights: [
+      'Dawn & dusk private 4x4 jeep safaris in Yala National Park',
+      'Wild elephant gathering observation in Udawalawe',
+      'Birdwatching & wetland cruise in Bundala',
+      'Tent-camp & eco-lodge stays beside the reserve',
+    ],
+    idealFor: 'Nature Photographers & Wildlife Lovers',
+    includedVehicle: 'Luxury SUV + dedicated private safari 4x4 jeeps',
   },
   {
     id: 'hill-country',
-    kicker: 'Tea Estates & Waterfalls',
+    tag: 'Tea & Mountains • 5 Days',
     title: 'Hill Country Escape',
-    description:
-      'Cool misty mornings in Nuwara Eliya and Ella, private tea factory tastings, waterfalls, and iconic highland vistas.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAahyNFmLLX6io0cnz1g4fKCqbiW8GLC2RsUfk85ceM5Tnj3OUErVGLUqTJ4jMW0rsiAJc2PxBWf19ZVDGeaneft6_hvn_J6uSwnK8Kd912ME_c7M7oyV-WVB4CQ1vUzuz31dsmaETXqzzS3OFr1rgmGo6LUXEr-DNwfYivDitEuE-MJWkMxGPDB5g4_xNGyU8u_OHXdlNz3hlvOdtMFKE0t0aYuEviDIjsseHRmmEydsecnhMf70rqgw',
-    imageAlt: 'Misty winding road through emerald Sri Lankan hill country tea plantations',
-    imagePosition: 'object-center',
+    duration: '5 Days / 4 Nights',
+    summary:
+      'Breathe crisp mountain air in Nuwara Eliya and Ella, visit heritage tea estates, and ride the famous highland railway.',
+    image: IMAGES.pkgHillCountry,
+    imageAlt: 'Scenic blue train crossing Nine Arch Bridge in Ella Sri Lanka',
+    route: ['Kandy', 'Nuwara Eliya', 'Horton Plains', 'Ella'],
+    highlights: [
+      'Reserved scenic train journey from Nanu Oya to Ella',
+      'Private single-origin Ceylon tea factory tasting',
+      'Morning hike to Little Adam’s Peak & Nine Arch Bridge',
+      'Colonial highland bungalow stay overlooking tea valleys',
+    ],
+    idealFor: 'Scenic Travelers & Tea Connoisseurs',
+    includedVehicle: 'Luxury SUV or Toyota Prius Hybrid with mountain chauffeur',
   },
   {
     id: 'beach',
-    kicker: 'Indian Ocean Coastline',
+    tag: 'Southern Coast • 6 Days',
     title: 'Tropical Beach Holiday',
-    description:
-      'Unwind along the palm-fringed bays of Mirissa, Bentota, and Galle with whale watching and oceanfront relaxation.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBYbHg7iV6iMb2CAucUVEKMWehK1xd8wkqOaykvjVxH8P6jmQ2V5Ulyl7ZT-Sly3I6PwtaVieFY9zww_2pWruYaKlS9KlX0mvemqHj8ejjjxO_CcPu4PEhPJRgJn7PLDjyJ_6WDzNV5VBkR3KV5IfAubI1lS4zsxH5Q1Ln5hMo7ujuNInG6-17ZXQs2u6SFvJJOtBawxyWbFWyBc81ZooZgjUDdh-z2B3L2s4-9EihU-DexzXbdyoy-0YI',
-    imageAlt: 'Traditional Sri Lankan stilt fishermen at sunset along the southern coast',
-    imagePosition: 'object-center',
+    duration: '6 Days / 5 Nights',
+    summary:
+      "Unwind along Mirissa's golden bays, go whale watching at dawn, and stroll Galle Fort's historic oceanfront ramparts.",
+    image: IMAGES.pkgBeach,
+    imageAlt: 'Palm-fringed golden beach and turquoise ocean waves in Mirissa Sri Lanka',
+    route: ['Bentota', 'Galle Fort', 'Weligama', 'Mirissa', 'Tangalle'],
+    highlights: [
+      'Morning blue whale & dolphin cruise off Mirissa',
+      'Guided sunset walking tour of 17th-century Galle Fort',
+      'Private beachfront relaxation & snorkeling in Unawatuna',
+      'Traditional stilt fishermen viewing along the southern coast',
+    ],
+    idealFor: 'Sun Seekers & Coastal Explorers',
+    includedVehicle: 'Luxury SUV or Toyota Prius Hybrid',
   },
   {
     id: 'family',
-    kicker: 'All-Ages Comfort',
+    tag: 'All-Ages Discovery • 10 Days',
     title: 'Family Sri Lanka Tour',
-    description:
-      'Spacious family transportation, gentle travel pacing, elephant encounters, scenic train journeys, and safe beaches.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC0M-OhO5wqYeom_JW37uEZ9Ml-c_SjJoDpBEWcMM64nXXbSWTmN70o9ngF5tFJStBtDEKShRWjY--W8lgKfjBm7N8W6S4TYQtkaHfF6317Xro2E5feQ1q_LPttT6cj9MbWVLNCwhJDgGOc2nyqN1dUa2TPFAMEQOZIeC7jUo5KIS9uqz57u3wYY_b5FbthpMQTgMHWg0sIC9agqqzG7fMDP3L6lIkzGqG141ZkCw0CmfhcOQ',
-    imageAlt: 'Family Sri Lanka Tour scenic train crossing Nine Arch Bridge',
+    duration: '10 Days / 9 Nights',
+    summary:
+      'A balanced blend of gentle safaris, cultural wonders, and calm beaches with spacious SUV seating for the whole family.',
+    image: IMAGES.pkgFamily,
+    imageAlt: 'Happy international family walking along a serene Sri Lankan beach at sunset',
+    route: ['Negombo', 'Sigiriya', 'Kandy', 'Ella', 'Udawalawe', 'Bentota'],
+    highlights: [
+      'Paced daily drive times tailored for children and grandparents',
+      'Turtle hatchery visit and calm lagoon boat safari',
+      'Elephant Transit Home feeding & gentle Udawalawe safari',
+      'Interactive village cooking experience & spice garden walk',
+    ],
+    idealFor: 'Families & Multi-Generational Groups',
+    includedVehicle: 'Spacious Toyota KDH High-Roof Van or Luxury SUV',
   },
 ];
 
 export const DESTINATIONS: Destination[] = [
   {
     id: 'sigiriya',
+    region: 'Cultural Triangle',
     name: 'Sigiriya',
-    description:
-      '5th-century sky palace atop a dramatic granite monolith surrounded by ancient water gardens.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCfX1UgYCMq57QDWT-y_c7EX6CIOpHj_FG-EHsJ32f_rXTBvsBcfhlwOoWmt-3H-uYW3NG8MkguZa1sxOAf9C5Q7ZDmmUzpfYcMnPhfV_icmpKD_1TbLeohmc9UReyQjRiwdOqZlsl8c0465pp5KyduOMvrDoeRPqODZuWrs96iZ9AKDstaV4TY6TUjOEEWXTcysKfMq2BdEtLmxgwsDzZMtGO1CT4h_3FEJ5YxnvDI69LBnge0Kg',
-    imageAlt: 'Sigiriya Lion Rock Fortress at sunrise',
+    summary: 'UNESCO Lion Rock fortress & royal water gardens.',
+    image: IMAGES.heroSigiriya,
+    imageAlt: 'Sigiriya Lion Rock in Sri Lanka',
   },
   {
     id: 'ella',
+    region: 'Misty Highlands',
     name: 'Ella',
-    description:
-      "Relaxed mountain village famed for Nine Arch Bridge, Little Adam's Peak, and sweeping valley views.",
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC6k_bF8es-8__G84lIm75ZsJXKFVejHqd1ZaJ_k_NwgFadhOXycpJgZ4G4Uelx9z5ayH_OM7xn9BAdEFHYznl1tQua3AQs-YOYkI_Qxoz9JaPF6c9lcL0YBXdJCPCg66qy6j_sUinF4QLaLZyQrEt3PveZZys5xc-EzMIIoaEPpYBVqFTgT2CEqaaJTHlkZUFRjmsfoypQgQuLmL7I4bVOwFnpD4tbSX-oL9Bv8kUYIsQ5',
-    imageAlt: 'Ella mountain gap and lush green valleys',
+    summary: "Nine Arch Bridge, Little Adam's Peak & cloud-forest views.",
+    image: IMAGES.pkgHillCountry,
+    imageAlt: 'Nine Arch Bridge in Ella Sri Lanka',
   },
   {
     id: 'nuwara-eliya',
+    region: 'Tea Country',
     name: 'Nuwara Eliya',
-    description:
-      'Sri Lanka\'s "Little England" with emerald Ceylon tea estates, cool mountain air, and colonial charm.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrABASX9gCQgF0uP2vtm9CphN8dbwWcIz7gpw9eeVBWMueiRC_GJ6asAEWEgwJ2osS2fzCHZIuA1VcizWoYFPcquL7B1Hia3cdcVqno-iSLIkskxWH4Xj4Z2_Mkp9uD7tcdyFi8Dmuc07fb-PpLZHRCrRzo7ePJstWENuULvS3V17jjTpVDdA2HJoGHULeuJE2z1tkQgVu-_XFO3uFOxb1SjT_XLxEf--OXsqvvruZRp-pe60PvtxJUoAtkE',
-    imageAlt: 'Nuwara Eliya colonial tea estate and emerald hills',
+    summary: 'Emerald Ceylon tea plantations & cool highland charm.',
+    image: IMAGES.destNuwaraEliya,
+    imageAlt: 'Tea estates and colonial bungalow in Nuwara Eliya',
   },
   {
     id: 'kandy',
+    region: 'Royal Capital',
     name: 'Kandy',
-    description:
-      'Cultural capital nestled around a serene lake, home to the revered Temple of the Sacred Tooth Relic.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDnBIzSlWWxWz_OU-YApj3sB8hAlA4w1XYaQgFwRrPYjVR_PWKNyGOA2x3SA7tA0hZrFPi9LWjdhx6sOcVctdYuzze4d9TqJKOGpAedath40v9Jhp_0ixnvIldyVMvXEm9yqJ6UCTD5tCBtSZkXyW4o7Jcm4R5Y4C5EE0gQhFXI7BZCu4Kj6EKA9OIL2JXPQTAOi8lE4DHAracDZUkkaUgLYg0WlsFFO-6MnmK4lbgkndL0UA',
-    imageAlt: 'Kandy Lake and Temple of the Sacred Tooth Relic',
+    summary: 'Sacred Temple of the Tooth & serene lakeside botanicals.',
+    image: IMAGES.pkgCultural,
+    imageAlt: 'Temple of the Sacred Tooth Relic in Kandy',
   },
   {
     id: 'galle',
+    region: 'Heritage Coast',
     name: 'Galle',
-    description:
-      'UNESCO-listed 17th-century Dutch Fort with cobblestone lanes, boutique cafes, and oceanfront ramparts.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCUWWm29UP7knxuWquedlAuhS5_Nbz0o9hNI0oYvjwZxaeQxTkPy-6WQcydEBwe7sWV4KUPUeMyP3pezQUmqlUXeBe1qehz5tLb-s6Quzp7KLZ1mKW8WL81wfjmKSPnQIVxPkz8sOwlJjnOX1e4GIuDSugPBGpvGRGFUYLJDlH2uDRDKGms3iMjv5AADPCX1Z3OIhTIk8jiwzDEQ13l_1rwu0z5s_j_rF_u46StYSiVqPNQAg',
-    imageAlt: 'Galle Dutch Fort lighthouse and coastal ramparts',
+    summary: '17th-century Dutch fort, cobblestone lanes & ocean sunsets.',
+    image: IMAGES.destGalle,
+    imageAlt: 'Historic Galle Fort ramparts and lighthouse at sunset',
   },
   {
     id: 'yala',
+    region: 'Premier Safari',
     name: 'Yala National Park',
-    description:
-      'Premier wildlife sanctuary renowned for the highest leopard density in the world and roaming elephants.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAq0gN5v_yiEccXv039lh273HyT0Wt-TMp8kFBkpU3B7RYaWV8YgnLuEeaI4omzbxpjwJvVrY5StH6rPmKzU9_5IdgEsMr7603K23rWTUU-gIfI2RSrv84ICaKlrdD8zc2TmdJZOApE3MDnIj6_Rmin8lzohinEKlbcJgISmDxE-XSVREvv1vzkM8mkU_HRhFJ2ayxYH534IE8D4P6yvBvaHXiufa1-9krdO48M2jZ5zgND',
-    imageAlt: 'Sri Lankan leopard on a rock in Yala National Park',
+    summary: 'Renowned leopard territory, sloth bears & wild elephants.',
+    image: IMAGES.pkgWildlife,
+    imageAlt: 'Leopard in Yala National Park Sri Lanka',
   },
   {
     id: 'mirissa',
+    region: 'Southern Paradise',
     name: 'Mirissa',
-    description:
-      'Golden crescent bay famous for blue whale watching excursions, Coconut Tree Hill, and golden sunsets.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDKn7_9ONTfZ__DJVOmKjEM23MztKZl-AXV7ThlJlPLONRA_1_gwTCUDbbrlZ-TMxVk58-YPLGS5ezOw6w2uXKBxazstzw8biHh-DZVucW5Lg8EVpi5gYmsZYB2C888AnGWnTb8iHPxp2qsQG1jWOPoEJzLku-SoN3CApbnO0ckCTYM1fD8r869yIKVcZ0Uzzb8jiUn4SspMBYiBQOhml0imDZMQXcO60L-1sqg6tdcm33KNUM',
-    imageAlt: 'Coconut Tree Hill in Mirissa overlooking the Indian Ocean',
+    summary: 'Palm-lined golden coves & blue whale watching cruises.',
+    image: IMAGES.pkgBeach,
+    imageAlt: 'Tropical beach in Mirissa Sri Lanka',
   },
   {
     id: 'dambulla',
+    region: 'Sacred Caves',
     name: 'Dambulla',
-    description:
-      'Sacred cave temple complex housing over 150 serene Buddha statues and centuries-old frescoes.',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAFeQEeolit6ueVxLi6_n34NRb9eEK4cNlwj8WwpCEDwFrLh0q435Fcw7KtNiurqSwz4AETsL1ID1Zpv9j0vfj7MbrVlaaqZm60O3rdQxj96UPSWiLUaQFq6XuJ8telc8uaa5OrLgl073XBDTnx4oenT84Qus7Slkq0cVmF2sf2sbYJeMu7dFpiO2j2zfKEBW_1gRxM7btPaNNErq46C1_5JukoCHbo1uGSifMO_MhQ2jkv5GDO-g',
-    imageAlt: 'Dambulla Royal Cave Temple golden Buddha statues',
+    summary: 'Ancient rock-temple sanctuaries & gilded murals.',
+    image: IMAGES.destDambulla,
+    imageAlt: 'Golden Buddha statues inside Dambulla Cave Temple',
   },
 ];
 
-export const FLEET_VEHICLES: FleetVehicle[] = [
+export const VEHICLES: VehicleOption[] = [
   {
-    id: 'large-suv',
-    value: 'Large SUV',
-    kicker: 'Vehicle 01 • Executive Comfort',
-    title: 'Large SUV With Driver',
-    ctaLabel: 'Book Large SUV',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAqIT2pmBzPKpg1_jVc6EHTeVvEoJUuAIb15ubXSVGKMmnX3zz5TbV_XMouKZCYBNGdPc867vSkITUvVW0b8oWJ71CafPs4njjDgEnxP5Ulyt4fBr1KJ9avUECaqcJwwooCZOsKiD4QXVYNd7NSmxes_xcQaax14JIwTk_AKwwoc3z_dBtn70i_uPo0nTc9IQBGFrut-712UiJHN3G6jNK7JdzsFxQuqYn_p54qI1ybE9UTCDSIXjgn',
-    imageAlt: 'Ebony Black Kia Sorento Large SUV with private driver in Sri Lanka',
-    features: [
-      'Spacious and comfortable interior',
-      'Air-conditioned vehicle',
-      'Comfortable seating',
-      'Ideal for families and private groups',
-      'Suitable for long-distance journeys',
-      'Private airport transfers',
-      'Professional driver service',
-    ],
+    id: 'suv',
+    tag: 'Up to 4 Guests • Executive',
+    name: 'Luxury SUV',
+    description:
+      'Commanding road presence, plush leather seating, and elevated views for effortless highland and coastal touring.',
+    capacityLabel: '4 Suitcases • Dual A/C',
+    image: IMAGES.vehicleSuv,
+    imageAlt: 'Sleek black luxury SUV on a scenic Sri Lankan coastal overlook at golden hour',
   },
   {
-    id: 'kdh-van',
-    value: 'KDH Van',
-    kicker: 'Vehicle 02 • Group Luxury',
-    title: 'KDH Van With Driver',
-    ctaLabel: 'Book KDH Van',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCSFmH-s_r_bY2ojiLwPcD8HbVoSiu7CBgPrPRwonFHFHFhxeWj9Dx-T8Yz0dTSu8jgLJBVZy_tcpp14Tvwu-ITDT_wDIuxWt2BulqM7X657fusAinn_QEEbh-Fx-pUxoSpmzIYw8wnIX-GdCuoAy1aTR4xJDGTpVlkOpAg4guvHpt0v6j8oZRaLYuUDuYY9D1Q7CGr-CKhDzQWuk-2Rx81SYP6yBP87yFL724aT_e3dkX4sBhd-JGylBc',
-    imageAlt: 'Black Toyota KDH luxury passenger van with private driver in Sri Lanka',
-    features: [
-      'Spacious passenger seating',
-      'Air-conditioned vehicle',
-      'Plenty of luggage space',
-      'Ideal for families and larger groups',
-      'Comfortable long-distance travel',
-      'Airport pickup and drop-off',
-      'Professional driver service',
-    ],
+    id: 'prius',
+    tag: 'Up to 3 Guests • Hybrid Sedan',
+    name: 'Toyota Prius',
+    description:
+      'Whisper-quiet hybrid efficiency and smooth suspension—an ideal private ride for couples and solo explorers.',
+    capacityLabel: '2–3 Suitcases • Climate A/C',
+    image: IMAGES.vehiclePrius,
+    imageAlt: 'Modern Toyota Prius hybrid sedan on a scenic Sri Lankan coastal road',
   },
   {
-    id: 'toyota-prius',
-    value: 'Toyota Prius',
-    kicker: 'Vehicle 03 • Couple & Solo Touring',
-    title: 'Toyota Prius With Driver',
-    ctaLabel: 'Book Toyota Prius',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBdonZlfndONmIUUslhWI4LVTJwLNeOqNjME-UaCb6wQnldQZ3R_Q9PNZ1GvUi3Cp23lOBY4rnBWxSvADcbwOLBZGQpDnX7oHE_RudEGQ0EARAeswmxHd4iliCH1VahI58apKYEBWi7M6ywctBUTa_EWuoqgls7slGqAXsZTXOXG5A6RfbmxGJ13LzkSniWLUDr2N16EV0uku566d-YecWrGRT90kU6Ej9swvn7AXnPNZzqC805o-pAfYMEzhU',
-    imageAlt: 'Modern silver Toyota Prius hybrid sedan with private driver in Sri Lanka',
-    features: [
-      'Modern and comfortable sedan',
-      'Air-conditioned vehicle',
-      'Comfortable passenger seating',
-      'Ideal for couples and small groups',
-      'Fuel-efficient transportation',
-      'Airport transfers and sightseeing',
-      'Professional driver service',
-    ],
+    id: 'kdh',
+    tag: 'Up to 9 Guests • High-Roof Van',
+    name: 'Toyota KDH',
+    description:
+      'Generous headroom, individual reclining seats, and expansive luggage capacity built for families and small groups.',
+    capacityLabel: '8+ Suitcases • Rear A/C',
+    image: IMAGES.vehicleKdh,
+    imageAlt: 'Modern pearl-white Toyota KDH high-roof luxury tourist van beside Sri Lankan tea hills',
   },
 ];
 
-export const WHY_US_ITEMS = [
+export const WHY_CHOOSE_PILLARS: WhyChoosePillar[] = [
   {
-    icon: 'tune',
-    title: 'Personalized Travel Experiences',
+    icon: 'badge',
+    title: 'Professional Driver Service',
     description:
-      'Every itinerary is shaped around your pace, hotel preferences, and must-see sights.',
+      'Tourist-board certified chauffeur-guides who prioritize road safety, discretion, and genuine local insight.',
   },
   {
-    icon: 'airport_shuttle',
-    title: 'Comfortable Private Vehicles',
+    icon: 'directions_car',
+    title: 'Comfortable Private Transportation',
     description:
-      'Well-maintained, air-conditioned SUVs, KDH vans, and sedans exclusively for your party.',
+      'Exclusive use of spacious, impeccably maintained luxury SUVs—never shared with strangers.',
   },
   {
-    icon: 'handshake',
-    title: 'Friendly Local Service',
+    icon: 'map',
+    title: 'Customized Tour Packages',
     description:
-      'Courteous, English-speaking Sri Lankan chauffeurs who share authentic local insights.',
+      'Every route, hotel tier, and excursion is crafted around your travel dates and personal passions.',
   },
   {
-    icon: 'alt_route',
-    title: 'Flexible Itineraries',
+    icon: 'schedule',
+    title: 'Flexible Travel Plans',
     description:
-      'Pause for a roadside king coconut, a viewpoint photo, or a spontaneous detour anytime.',
-  },
-  {
-    icon: 'photo_camera',
-    title: 'Beautiful Destinations',
-    description:
-      "Curated routes connecting Sri Lanka's cultural wonders, misty hills, wildlife, and beaches.",
+      'Pause for a scenic tea tasting or linger longer at sunset—your itinerary adapts effortlessly on the road.',
   },
   {
     icon: 'support_agent',
-    title: 'Reliable Customer Support',
+    title: 'Friendly Customer Support',
     description:
-      'Direct WhatsApp assistance before and throughout your stay in Sri Lanka.',
+      'Direct WhatsApp and phone concierge support before you land and throughout your stay in Sri Lanka.',
+  },
+  {
+    icon: 'explore',
+    title: 'Explore Sri Lanka at Your Own Pace',
+    description:
+      'Enjoy unhurried mornings, handpicked stops, and authentic cultural encounters free from rigid schedules.',
   },
 ];
 
-export const GALLERY_CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'travel-gallery', label: 'Our Travel Gallery' },
-  { id: 'beaches', label: 'Beaches' },
-  { id: 'wildlife', label: 'Wildlife & Elephants' },
-  { id: 'mountains', label: 'Mountains & Tea' },
-  { id: 'waterfalls', label: 'Waterfalls' },
-  { id: 'culture', label: 'Cultural' },
-  { id: 'roads', label: 'Scenic Roads' },
-] as const;
+export const CUSTOM_INTERESTS: CustomInterest[] = [
+  {
+    label: 'Cultural Heritage',
+    image: IMAGES.pkgCultural,
+    imageAlt: 'Cultural Heritage temples in Kandy, Sri Lanka',
+  },
+  {
+    label: 'Wildlife Safari',
+    image: IMAGES.pkgWildlife,
+    imageAlt: 'Leopard wildlife safari in Yala National Park',
+  },
+  {
+    label: 'Hill Country & Tea',
+    image: IMAGES.pkgHillCountry,
+    imageAlt: 'Nine Arch Bridge and tea hills in Ella',
+  },
+  {
+    label: 'Luxury Beaches',
+    image: IMAGES.pkgBeach,
+    imageAlt: 'Golden tropical beach in Mirissa, Sri Lanka',
+  },
+  {
+    label: 'Honeymoon',
+    image: IMAGES.pkgHoneymoon,
+    imageAlt: 'Romantic oceanfront resort in southern Sri Lanka',
+  },
+];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
-    id: 'gal-1',
-    category: 'beaches',
-    caption: 'Sri Lankan Beaches • Mirissa',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDKn7_9ONTfZ__DJVOmKjEM23MztKZl-AXV7ThlJlPLONRA_1_gwTCUDbbrlZ-TMxVk58-YPLGS5ezOw6w2uXKBxazstzw8biHh-DZVucW5Lg8EVpi5gYmsZYB2C888AnGWnTb8iHPxp2qsQG1jWOPoEJzLku-SoN3CApbnO0ckCTYM1fD8r869yIKVcZ0Uzzb8jiUn4SspMBYiBQOhml0imDZMQXcO60L-1sqg6tdcm33KNUM',
-    imageAlt: 'Sri Lankan beaches in Mirissa',
+    id: 'beaches',
+    caption: 'Southern Beaches',
+    location: 'Mirissa & Weligama Coast',
+    image: IMAGES.pkgBeach,
+    imageAlt: 'Tropical golden beach in Mirissa, Sri Lanka',
   },
   {
-    id: 'gal-2',
-    category: 'wildlife',
-    caption: 'Wildlife & Elephants • Yala',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDoeBG9COh9weX8bpEgqtFxd1RXXBy9s_w7vgmy2ZOy26mQufP_Jxv90rH3koeTiI1ntgTHysO2BO0FswLMt5EtHuIc-7k3mDdDxvVWxaYvmFm0kqAaZYT94xC2heMdpURw2AT8rS1JG40GMOgnYWzEN216miKFWfvwwaisISpCDcmwI3rqKGljCzZgDiQJFFZLkDxqJNuxr58NZOvebmWiASNsDizNES--AM18LVBuCBmclwJLAH86_w',
-    imageAlt: 'Sri Lankan leopard resting on a mossy tree branch in Yala National Park',
-    imagePosition: 'object-center',
+    id: 'mountains',
+    caption: 'Misty Mountains',
+    location: 'Nuwara Eliya & Horton Plains',
+    image: IMAGES.galleryTeaHills,
+    imageAlt: 'Misty tea mountains in Sri Lanka highlands',
   },
   {
-    id: 'gal-3',
-    category: 'mountains',
-    caption: 'Mountains & Tea Plantations',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDVl76-4V2uFtWpmCESD-N7boJ85hgB49Y_iY7pmcOZmFct7_O2JZdu2hH82bn8f7v7NqZeYvrpzBR9PexVrvZFuXNIbQXP75cfr97xt-i0k1JmZzO0YZEhKMJ_6sG34PsSrXidoNZ-Fg5umQ0vqAFdPP3CbUbQ4EOJ73nh2IWA_pZ43lGzr1Mli22ssaCTJR0KvQ8CgviVWd5wM4WWmnxc9dEHCQ7INntg88mhhW5bicZj6bIJukTE-Qg',
-    imageAlt: 'Mountains and tea plantations in Sri Lanka',
+    id: 'wildlife',
+    caption: 'Island Wildlife',
+    location: 'Yala National Park',
+    image: IMAGES.pkgWildlife,
+    imageAlt: 'Wild leopard in Yala National Park',
   },
   {
-    id: 'gal-4',
-    category: 'waterfalls',
-    caption: 'Beautiful Waterfalls',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCsGcnu6CWZpMHqG4rgMztVmmoXRFHxCVcFwfR7VKJ6qWSSkmc98O9_QucTr3F-XfovcGMb83nj8D-PR3Ol5GkU4AFai_8iDsRlDxPhepjBl5_ZcaJM2HtE8cXStVSL610cJEz_RLm8FWYlRZAU_waRl06zhSM1ywiZbZQ1389rc7yKWqeu56KIjZbHiNrqWAD7lI2aE2bixcorapFsM7egam_lzOZh5sA739UPjWFCbcEqnSvNaHvacM0',
-    imageAlt: 'Beautiful Sri Lankan waterfall cascading into a forest pool',
-    imagePosition: 'object-top',
+    id: 'culture',
+    caption: 'Living Culture',
+    location: 'Sigiriya Citadel',
+    image: IMAGES.heroSigiriya,
+    imageAlt: 'Ancient Sigiriya rock fortress',
   },
   {
-    id: 'gal-5',
-    category: 'culture',
-    caption: 'Cultural Attractions • Sigiriya',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCfX1UgYCMq57QDWT-y_c7EX6CIOpHj_FG-EHsJ32f_rXTBvsBcfhlwOoWmt-3H-uYW3NG8MkguZa1sxOAf9C5Q7ZDmmUzpfYcMnPhfV_icmpKD_1TbLeohmc9UReyQjRiwdOqZlsl8c0465pp5KyduOMvrDoeRPqODZuWrs96iZ9AKDstaV4TY6TUjOEEWXTcysKfMq2BdEtLmxgwsDzZMtGO1CT4h_3FEJ5YxnvDI69LBnge0Kg',
-    imageAlt: 'Sigiriya cultural attraction',
+    id: 'temples',
+    caption: 'Sacred Temples',
+    location: 'Dambulla Rock Sanctuary',
+    image: IMAGES.destDambulla,
+    imageAlt: 'Sacred Dambulla Cave Temple',
   },
   {
-    id: 'gal-6',
-    category: 'roads',
-    caption: 'Scenic Roads • Hill Country',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDeZaixSOUD1hQsTRSITkPi1P0yU6B8CGpK6q8o2b0s007ZVuN5nBAjPThaKPCU3KyoRxDnzk0h3PR83VLnkwv1A2b7a8jZl1W9uKdA4lPT5j7jxqL-nGq_xZW0cJZXGX6GJezXKxgHKb2xyusIltTgp8NVm1gjzWgUCmWrASCHSpExY8TywCOYZHTC2OPAgrzehq6vTRNwCgfVXEfzuvym6UWmEx6aE5vsipR3Mb2l-379dYXhtVWgicUd3w',
-    imageAlt: 'Scenic mountain road in Sri Lanka',
-  },
-  {
-    id: 'gal-7',
-    category: 'mountains',
-    caption: 'Sri Lankan Landscapes • Ella',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD-vXJkf1x0tVt3JkqcEVs2xhLy4LylW3-P1bKadlsI1hft_bKoO-AqUaxyy43rXsPlXrVMgh6NtwkOfTqjZiCb2GIKlNJ05P1eauHonfFINzM4eHcrfSwq6ti50L1UshmhTmyj_zSzHoUNUeKpxZWWrilTXUvfS9H6xVRF37PUTht7pxNJCBawedova3xQmHJ2uTFOzDpgPUDh8rjzK2tCdZ_UL_PWOfmT0bRfgwW3QDTiGLv3keYsrEw',
-    imageAlt: 'Iconic blue train crossing Nine Arch Bridge surrounded by tea plantations in Ella, Sri Lanka',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'gal-8',
-    category: 'beaches',
-    caption: 'Coastal Heritage • Galle Fort',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCUWWm29UP7knxuWquedlAuhS5_Nbz0o9hNI0oYvjwZxaeQxTkPy-6WQcydEBwe7sWV4KUPUeMyP3pezQUmqlUXeBe1qehz5tLb-s6Quzp7KLZ1mKW8WL81wfjmKSPnQIVxPkz8sOwlJjnOX1e4GIuDSugPBGpvGRGFUYLJDlH2uDRDKGms3iMjv5AADPCX1Z3OIhTIk8jiwzDEQ13l_1rwu0z5s_j_rF_u46StYSiVqPNQAg',
-    imageAlt: 'Historic Galle coastline',
-  },
-  {
-    id: 'gal-9',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Local Dining',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDW25ZWOlVCF7fkNZmoDV-xs8zXsEfQ0bJljxMdniU1VSvZ8clgT-K5sdrY8dcj1gKTiVCK55xeOS0vDASeSteO2yYHAnhAlRMwboxTGDd2JKbM2tbqxEAiVdv8VOij61G9djSvdl52JNHThAhzjZ6G0N1eTgqqAzbH_fuMFIHWnqWfNc8XQOQCDZa6YeCdZztYWOwt3d_8Q_I25kN0V6KqMP-FXvpnzYsLuJJAz83QqArdvH2k_9SSiK4',
-    imageAlt: 'Everwill Tour guests enjoying Sri Lankan cuisine and king coconuts',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'gal-10',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Airport Welcome',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCcVTeEWi03ROGp2tB7F5NuSUFVKfmMf_w8hnqvsTZWfLV99ejcD2J4FGsZYAYC66ZITmN-ENkXEDWQurdA2I2XZx2jOGqiISBx-A-JFAOCs9F7C5iQYbrIa_yiiOYa0AQlsiK-8U-hAc2S6Tm03T7MAa91Es-j-f_XQt-2RRTEuO6NyjVK0EnPnax74BoITZxdU0Gll3qBWhXpQxqAB3K8C24ibyrOQWRR6dndmBOWdXC1uMY2xjTuED8',
-    imageAlt: 'Everwill Tour chauffeur welcoming international guests at the airport',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-11',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Cultural Show',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBxv1nDszZoV5DKZmZYDDV4hOABfFUlJfMv2LqyRRIwJm4tIY9CgbkOES6K9lceTy5hqiKaOYoLZ9KFJOF71nTTGOKDBEhYLjmDRSkKW4N9Tegu5ptcUwpv_nCQADWC7RsF-4DPgq3RCVUiVS-3BY12AhLq4WKQDpiuDJI_aM8kIbPYqg9vEZ3Xt2x7UugobsLc_vWCGB2Voy4Zm6UCwfSIehSz1uXh8AbqHOid3ayetQty2I0IiQS8_T0',
-    imageAlt: 'Guests experiencing a traditional Sri Lankan fire torch cultural performance',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-12',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Sigiriya',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCy3oagzxmqqFEbgQrdqR8JuBZYuMfEqJkP2UWcwVSjkpw51VJQB4ihHg4w2kRppjtPgMx1_Ttgj2dPQHAGcaCDD1hSAVcsJEvzSbHkIoSQ6jh24A_2cF4aUqhpvcgL2jk9Y8dtcJLBmeL2o6IgIi6aqgozaUrijOZgiiTL7SAu8aPtF8BJdYfO198wfni4TjHJmuzRIFkrHnE6J5eedDFYyM9SCqOXWgKfM1k3hZW1bftMi2-1uQ2FAwo',
-    imageAlt: 'Everwill Tour guide and guests beside the lake with Sigiriya Lion Rock behind',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-13',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Elephant Encounter',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBu3t-ATuUv_Dz8xRimg0ogbBJdNt_QKX0s4MXW3qnc757VegbnK5LEKndkyZC_KQ8Et_tHbnaCqzPavP9Go8X7GUzrUa6Zn-c6rbYn93JD-yLXXjQFHJXqeUC6XmpzaMK4RhaDAiWws2u_arFOBgfFQstQ3KRxN3C8obADWz_eBoMuOozPuFrOQeFL14LOBQNNvU5L5fVI0eg94iZajBNthS2jB3vmVNlcLvIcLF2KHmMIX5gA8PWcbK8',
-    imageAlt: 'Family guests meeting a Sri Lankan elephant up close',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-14',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Guest Arrival',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrD_UbPN7xMkQe5z2oE20jFcpgocIhccbSKCs0CxpURxunqw7TqGVbwdAPR0oE0eZkmqdsRNnplmI_-CJD1W5YiF3d1CWZ6_8Cmax2GZRM_l3Nc4Qf2gAQ08fTnAw9blp4x7sCoZrhVcsQtIqwhJrq7COPn59jk-Wln_45UpXAzGUSqjQ-74ggQHdZ4-cZYpfXaktXCrDPSRuNUycoY-l6Cot1k9PkDSOE79GEEab26qLPu4Y_suE0HpDyM',
-    imageAlt: 'Everwill Tour chauffeur greeting smiling travelers at arrival',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-15',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Family Safari',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBC2rt8w122LBI1sbnZvLImdeTXaaFE9mG_F_tOgBUAvG9oP6G0ltUAgt6D-_JteXV8GEidrXLNoPO9w4HrzXKY7YNRFS7asjtY3kl8vk4_S0XHkxqx3Jg6i_F-jXPTQY-X8VtRy-BtGMrVJ-bglaRuH9yFXHh0JNGrRKPk4IAFEMn5WSUF4POUZgFDKscLNXmNdDfqjpQCxJZxk_er6slq7GYAYjeEXteZ6p_LbHqZsH_eBXRA4oU5Qj4',
-    imageAlt: 'Young traveler feeding a gentle Sri Lankan elephant',
-    imagePosition: 'object-center',
-  },
-  {
-    id: 'gal-16',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Ella Nine Arch',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCNZ2oJeCfmQLVLSP_TfosQIR17uUe57HAciW8inMx_D2v6LB4DFpOENKktE28Uxbmdi_7uF9Chslzp1KlBydJU2iakYlKCGhSZSXhbkHgKo__cKE11t3G1oWpcX_pODyz4WQzNNdGqafpTk3KSbYpcbCsnLy98nauav1Nf6GfCZgt80FHrsNwNnSKxDfvPDSsbrXT8GYN538p9oSinnAH3qeSvKFYAUNDZh87whYBUxih8ejMMrZ_KZw',
-    imageAlt: 'Couple visiting Nine Arch Bridge in Ella with Everwill Tour',
-    imagePosition: 'object-top',
-  },
-  {
-    id: 'gal-17',
-    category: 'travel-gallery',
-    caption: 'Our Travel Gallery • Mirissa Coast',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBqrPMC9LKzIj-ck3NUhf_1x9OhRrovRN0cX3vXZnpHZONBEMB-zS76b4YRVdRAzmbBAsz7sexJXJKP2w78ZVdATK2xBwOpFeLH838wBUUXUMI5sJlNwcjFsUiR3DmtzxW4z-oQ_jw10v88VzS36Z8B-WW_rNMi1klZvQdUKokXhwINq9i2EL3Cvxn07vxuZk0zV65tM0MMDCNw7z8Im_SqSuwao8kvGRzCTZXUxtC67tk6lXIvH-fkogI',
-    imageAlt: 'Couple at Coconut Tree Hill overlooking the ocean in Mirissa',
-    imagePosition: 'object-top',
+    id: 'roads',
+    caption: 'Scenic Highland Roads',
+    location: 'Central Highlands',
+    image: IMAGES.galleryScenicRoad,
+    imageAlt: 'Scenic winding mountain road in Sri Lanka',
   },
 ];
 
 export const INITIAL_REVIEWS: GuestReview[] = [
   {
     id: 'rev-1',
-    name: 'James & Emma',
-    country: 'United Kingdom',
-    tour: 'Honeymoon Tour',
     rating: 5,
-    text: 'Our 10-day private tour in the Large SUV was effortless from Colombo airport to Galle. Our driver was punctual, warm, and knew every scenic stop.',
-    verified: true,
+    comment:
+      'Our 10-day honeymoon with Everwill Tour was effortless from start to finish. Our driver knew every quiet viewpoint in Ella and made us feel completely cared for.',
+    name: 'Eleanor & James Whitfield',
+    origin: 'London, United Kingdom',
+    tour: 'Honeymoon Tour',
   },
   {
     id: 'rev-2',
-    name: 'The Patel Family',
-    country: 'Australia',
-    tour: 'Family Sri Lanka Tour',
     rating: 5,
-    text: 'Travelling as a family of six in the KDH Van gave us plenty of room for luggage and comfort through the hill country to Ella and Yala.',
-    verified: true,
+    comment:
+      'The SUV was spotless, spacious, and cool even in Yala. Having a private chauffeur meant we could explore Sigiriya at sunrise and stop whenever we wished.',
+    name: 'Lukas & Clara Meier',
+    origin: 'Zurich, Switzerland',
+    tour: 'Cultural & Safari',
   },
   {
     id: 'rev-3',
-    name: 'Lukas & Hannah',
-    country: 'Germany',
-    tour: 'Cultural & Beach',
     rating: 5,
-    text: 'The Toyota Prius was spotless and ideal for the two of us. Everwill Tour customized our itinerary around Sigiriya, Kandy, and Mirissa seamlessly.',
-    verified: true,
+    comment:
+      'Traveling with two children in Sri Lanka was a breeze thanks to Everwill Tour. Friendly, punctual, and deeply knowledgeable about every region we visited.',
+    name: 'Hannah & David Thornton',
+    origin: 'Melbourne, Australia',
+    tour: 'Family Tour',
   },
 ];
 
 export const REVIEW_TOUR_OPTIONS = [
   'Honeymoon in Paradise',
   'Cultural Heritage Tour',
-  'Wildlife & Safari Adventure',
+  'Wildlife Safari Adventure',
   'Hill Country Escape',
   'Tropical Beach Holiday',
   'Family Sri Lanka Tour',
-  'Private Chauffeur Service',
+  'Custom Private Tour',
 ];
